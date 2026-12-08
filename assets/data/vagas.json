@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "empresa": "Cakto Pay",
+    "cargo": "Desenvolvedor(a) Front-End Júnior (React)",
+    "requisitos": ["React", "JavaScript", "HTML5", "CSS3", "APIs REST", "Git", "Responsividade", "Figma", "UI/UX"],
+    "modalidade": "Não informada",
+    "local": "Não informado"
+  },
+  {
+    "id": 2,
+    "empresa": "Anota AI",
+    "cargo": "Analista Júnior Front-End",
+    "requisitos": ["HTML5", "CSS3", "JavaScript", "Angular", "UI/UX"],
+    "modalidade": "Presencial ou remoto",
+    "local": "Rio Grande, RS"
+  },
+  {
+    "id": 3,
+    "empresa": "AdviceHealth",
+    "cargo": "Desenvolvedor Front-End Júnior",
+    "requisitos": ["HTML5", "CSS3", "JavaScript", "React", "Redux", "APIs REST", "Figma", "Responsividade", "TDD", "SQL", "Git"],
+    "modalidade": "Remoto",
+    "local": "Home office"
+  },
+  {
+    "id": 4,
+    "empresa": "Nuvem Digital",
+    "cargo": "Desenvolvedor Front-End Júnior (TypeScript)",
+    "requisitos": ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Tailwind CSS", "Git", "APIs REST"],
+    "modalidade": "Híbrido",
+    "local": "Florianópolis, SC"
+  },
+  {
+    "id": 5,
+    "empresa": "Loja Ágil",
+    "cargo": "Desenvolvedor Front-End Júnior (E-commerce)",
+    "requisitos": ["HTML5", "CSS3", "JavaScript", "Responsividade", "Acessibilidade", "Git"],
+    "modalidade": "Remoto",
+    "local": "Home office"
+  },
+  {
+    "id": 6,
+    "empresa": "Estúdio Pixel",
+    "cargo": "Desenvolvedor(a) Web Júnior (UI)",
+    "requisitos": ["HTML5", "CSS3", "JavaScript", "Figma", "UI/UX", "Responsividade"],
+    "modalidade": "Presencial",
+    "local": "Curitiba, PR"
+  }
+]
