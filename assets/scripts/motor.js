@@ -14,11 +14,9 @@ export class Vaga{
         const atendidos = this.requisitos.filter(req =>
             candidato.habilidades.find(hab => hab === req) !== undefined
         );
-
         const faltantes = this.requisitos.filter(req =>
             candidato.habilidades.find(hab => hab === req) === undefined
         );
-
         const percentualBase = (atendidos.length / this.requisitos.length) * 100;
 
         let bonusExperiencia = 0;
@@ -27,7 +25,6 @@ export class Vaga{
         else if (candidato.experiencia === "3mais") bonusExperiencia = 5;
 
         const percentualFinal = Math.min(100, Math.round(percentualBase + bonusExperiencia));
-
         return {
             vaga: this, atendidos, faltantes,
             percentual: percentualFinal
@@ -77,3 +74,33 @@ export function encontrarMelhorVaga(resultados) {
         return melhor;
     });
 }
+
+export function gerarRecomendacaoGeral(todasAsVagas, candidato) {
+    const todasFaltantes = [];
+
+    todasAsVagas.forEach(vaga => {
+        const { faltantes } = vaga.calcularCompatibilidade(candidato);
+        faltantes.forEach(hab => todasFaltantes.push(hab));
+    });
+
+    if (todasFaltantes.length === 0) {
+        return "Perfil completo! Você atende aos requisitos técnicos de todas as vagas disponíveis.";
+    }
+
+    const maisPedida = todasFaltantes.reduce((vencedora, atual) => {
+        const qtdAtual = todasFaltantes.filter(h => h === atual).length;
+        const qtdVencedora = todasFaltantes.filter(h => h === vencedora).length;
+        return qtdAtual > qtdVencedora ? atual : vencedora;
+    });
+
+    const frequencia = todasFaltantes.filter(h => h === maisPedida).length;
+    return `Dica bônus: estude ${maisPedida} para evoluir mais rápido (exigida em ${frequencia} de ${todasAsVagas.length} vagas).`;
+}
+export function criarContadorAnalises() {
+    let totalAnalises = 0;
+    return function registrar() {
+        totalAnalises++;
+        return totalAnalises;
+    };
+}
+
