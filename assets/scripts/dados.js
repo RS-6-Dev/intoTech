@@ -4,6 +4,7 @@ export async function carregarVagas(informaUsuario) {
     const url = "./assets/data/vagas.json";
     let response;
     let responseBody;
+    let vagasInstanciadas;
 
     try {
         response = await fetch(url);
@@ -11,15 +12,7 @@ export async function carregarVagas(informaUsuario) {
             throw Error("servidor recusou a requisição.");
         }
         responseBody = await response.json();
-    } catch (error) {
-        console.log(error);
-        if (informaUsuario) {
-            informaUsuario({ serverError: true });
-        }
-        return [];
-    }
-
-    const vagasInstanciadas = responseBody.map(item => new VagaFrontEnd(
+        vagasInstanciadas = responseBody.map(item => new VagaFrontEnd(
         item.id,
         item.empresa,
         item.cargo,
@@ -28,5 +21,18 @@ export async function carregarVagas(informaUsuario) {
         item.local
     ));
 
+    } catch (error) {
+        console.log(error);
+        if (informaUsuario) {
+            informaUsuario({ serverError: true });
+        }
+        return [];
+    }
+    if (vagasInstanciadas.length === 0){
+        if (informaUsuario){
+        informaUsuario({vazio: true});
+    }
+    return[];
+}
     return vagasInstanciadas;
 }
