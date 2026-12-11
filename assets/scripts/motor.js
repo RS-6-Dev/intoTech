@@ -9,7 +9,8 @@ export class Vaga{
     }  
     exibirResumo(){
         return `${this.empresa} · ${this.cargo}`;
-    }   
+    }  
+// Regra: percentual = habilidades atendidas ÷ total de requisitos da vaga.     
     calcularCompatibilidade(candidato) {
         const atendidos = this.requisitos.filter(req =>
             candidato.habilidades.find(hab => hab === req) !== undefined
@@ -17,26 +18,16 @@ export class Vaga{
         const faltantes = this.requisitos.filter(req =>
             candidato.habilidades.find(hab => hab === req) === undefined
         );
-        const percentualBase = (atendidos.length / this.requisitos.length) * 100;
-
-        let bonusExperiencia = 0;
-        if (candidato.experiencia === "6meses") bonusExperiencia = 1;
-        else if (candidato.experiencia === "2anos") bonusExperiencia = 3;
-        else if (candidato.experiencia === "3mais") bonusExperiencia = 5;
-
-        const percentualFinal = Math.min(100, Math.round(percentualBase + bonusExperiencia));
-        return {
-            vaga: this, atendidos, faltantes,
-            percentual: percentualFinal
-        };
+        const percentual = this.requisitos.length > 0
+            ? Math.round((atendidos.length / this.requisitos.length) * 100)
+            : 0;
+        return { vaga: this, atendidos, faltantes, percentual };
     }
 }
 
 export class VagaFrontEnd extends Vaga{
     constructor(id, empresa, cargo, requisitos, modalidade, local){
         super(id, empresa, cargo, requisitos, modalidade, local);
-        this.area = "Front-End";
-        this.requisitosBaseFrontEnd = ["HTML5", "CSS3", "JavaScript", "React", "Figma", "UI/UX", "APIs REST"];
         this.stack = requisitos.find(r => r === "React" || r === "Angular") || "JavaScript";
     }
     exibirResumo(){
@@ -55,7 +46,7 @@ export function classificarCompatibilidade(percentual) {
         return "Baixa compatibilidade";
     }
 }
-
+// Em caso de empate no percentual, vence a vaga que aparece primeiro na lista
 export function encontrarMelhorVaga(resultados) {
     if (resultados.length === 0) return null;
 
@@ -66,28 +57,38 @@ export function encontrarMelhorVaga(resultados) {
         return melhor;
     });
 }
-
-export function gerarRecomendacaoGeral(todasAsVagas, candidato) {
+// callback
+export function analisarVagas (vagas, candidato, aoFinalizar){
+    const resultados = vagas.map(vaga => vaga.calcularCompatibilidade(candidato));
+    if (aoFinalizar){
+        aoFinalizar(resultados);
+    }
+    return resultados;
+}
+//Critério: a habilidade que mais falta entre as vagas é a prioridade de estudo.
+export function gerarRecomendacao(resultados) {
+    if (resultados.length === 0){
+        return "Nenhuma vaga disponível para gerar recomendação.";
+    }
     const todasFaltantes = [];
-
-    todasAsVagas.forEach(vaga => {
-        const { faltantes } = vaga.calcularCompatibilidade(candidato);
-        faltantes.forEach(hab => todasFaltantes.push(hab));
+    resultados.forEach(res =>{
+        res.faltantes.forEach(hab=> todasFaltantes.push(hab));
     });
-
-    if (todasFaltantes.length === 0) {
+    if (todasFaltantes.length === 0){
         return "Perfil completo! Você atende aos requisitos técnicos de todas as vagas disponíveis.";
     }
 
     const maisPedida = todasFaltantes.reduce((vencedora, atual) => {
-        const qtdAtual = todasFaltantes.filter(h => h === atual).length;
-        const qtdVencedora = todasFaltantes.filter(h => h === vencedora).length;
-        return qtdAtual > qtdVencedora ? atual : vencedora;
+    const qtdAtual = todasFaltantes.filter(h => h === atual).length;
+    const qtdVencedora = todasFaltantes.filter(h => h === vencedora).length;
+       return qtdAtual > qtdVencedora ? atual : vencedora;
     });
 
     const frequencia = todasFaltantes.filter(h => h === maisPedida).length;
-    return `Dica bônus: estude ${maisPedida} para evoluir mais rápido (exigida em ${frequencia} de ${todasAsVagas.length} vagas).`;
+    return `Dica bônus: estude ${maisPedida} para evoluir mais rápido (exigida em ${frequencia} de ${resultados.length} vagas).`;
 }
+
+//Closure ("totalAnalises")
 export function criarContadorAnalises() {
     let totalAnalises = 0;
     return function registrar() {

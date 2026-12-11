@@ -1,3 +1,5 @@
+//dados.js Carregamento de vagas (fetch) e persistência (localStorage)
+
 import { VagaFrontEnd } from "./motor.js";
 
 export async function carregarVagas(informaUsuario) {
@@ -35,4 +37,22 @@ export async function carregarVagas(informaUsuario) {
     return[];
 }
     return vagasInstanciadas;
+}
+
+const CHAVE_PERFIL = "intotech-perfil";
+
+export function salvarPerfil(perfil){
+    localStorage.setItem(CHAVE_PERFIL, JSON.stringify(perfil));
+}
+export function carregarPerfil(){
+    const salvo = localStorage.getItem(CHAVE_PERFIL);
+    if (salvo===null){
+        return null; //primeira visita
+    }
+    try{
+        return JSON.parse(salvo);
+    } catch (error){
+        console.log(error);
+        return null; //se o valor estiver corrompido será tratado como 1° visita
+    }
 }
