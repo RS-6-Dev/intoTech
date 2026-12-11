@@ -35,14 +35,6 @@ export class VagaFrontEnd extends Vaga{
     }
 }
 
-/*candidato para teste antes de ligar no HTML
-export const candidatoPadrao = {
-    nome: "João da Silva",
-    areaInteresse: "Front-End",
-    experiencia: "2anos", // valores estabelecidos: "0", "6meses", "2anos", "3mais"
-    habilidades: ["HTML5", "CSS3", "JavaScript", "React", "Git"]
-}; */
-
 //Calculando a compatibilidade entre candidato e vaga.
 
 export function classificarCompatibilidade(percentual) {
@@ -104,4 +96,3 @@ export function criarContadorAnalises() {
         return totalAnalises;
     };
 }
-
