@@ -142,7 +142,6 @@ export function desenharPerfil(perfil){
         <p><strong>Habilidades:</strong> ${textoHabilidades}</p>
     `;
 }
-}
 
 export function desenharCards(resultados, melhor) {
     const lista = document.getElementById("lista-vagas");
