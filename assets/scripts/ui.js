@@ -45,12 +45,15 @@ export function lerFormulario() {
 
 export function validarFormulario(perfil) {
     let valido = true;
-    return valido;
+    mostrarTexto("erro-nome", "");
+    mostrarTexto("erro-experiencia", "");
+    mostrarTexto("erro-habilidades", "");
+
     if (perfil.nome === "") {
         mostrarTexto("erro-nome", "Informe o seu nome.");
         valido = false;
     }
-    if (perfil.experiencia === "" || Number(perfil.experiencia) < 0) {
+    if (perfil.experiencia === "") {
         mostrarTexto("erro-experiencia", "Selecione o tempo de experiência.");
         valido = false;
     }
@@ -59,9 +62,9 @@ export function validarFormulario(perfil) {
         valido = false;
     }
 
-    
+    return valido;
 }
-
+    
 // Devolve o perfil salvo ao formulário.
 export function preencherFormulario(perfil) {
     document.getElementById("nome").value = perfil.nome;
