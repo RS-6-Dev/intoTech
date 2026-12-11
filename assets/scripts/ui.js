@@ -133,6 +133,14 @@ export function desenharPerfil(perfil){
     const textoHabilidades = perfil.habilidades.length > 0 
         ? perfil.habilidades.join(", ") 
         : "Nenhuma";
+        caixa.innerHTML = `
+        <h3>Perfil do candidato</h3>
+        <p><strong>Nome:</strong> ${perfil.nome}</p>
+        <p><strong>Área de interesse:</strong> ${perfil.areaInteresse}</p>
+        <p><strong>Experiência:</strong> ${textoExperiencia}</p>
+        <p><strong>Habilidades:</strong> ${textoHabilidades}</p>
+    `;
+}
 }
 
 export function desenharCards(resultados, melhor) {
