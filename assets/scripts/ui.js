@@ -1,4 +1,3 @@
-
 import { classificarCompatibilidade } from "./motor.js";
 
 // Captura e validação do formulário =====
