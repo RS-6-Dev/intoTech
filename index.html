@@ -1,72 +1,71 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="intoTECH - Plataforma de compatibilidade de vagas e evolução de carreira para desenvolvedores Front-End Júnior.">
-    <title>intoTECH | Simulador de Compatibilidade Front-End Júnior</title>
-    <link rel="stylesheet" href="./assets/styles/style.css">
-    <script type="module" src="./assets/scripts/main.js" defer></script>
-</head>
-<body>
-    <header class="cabecalho">
-        <div class="container cabecalho-conteudo">
-            <a href="#" class="logo-img">
-                <img src="./assets/images/logo.png" alt="" class="logo-img">
-            </a>
-        </div>
-    </header>
-    <main class="container">
-
-        <div class="hero">
-        <h1> intoTECH Headhunters por vocação </h1>
-        <p> A intoTECH atua junto com candidato e empresa, facilitando a entrada de desenvolvedores juniors no Mercado de Trabalho.</p>
-        <p> Acesse e obtenha uma dica personalizada para evoluir na sua carreira.</p>
-        <p id="status"></p>
-        </div>
-
-        <div class="bloco">
-            <h2> Perfil do Candidato</h2>
-            <p> Preencha o formulário para receber a avaliação de compatibilidade de vagas e dica para evoluir na carreira.</p>
-            <p id="status"></p>
-        
-            <form id="= formulario-perfil">
-                <div class="campo">
-                    <label for="nome">Nome</label>
-                    <input type="text" id="nome" placeholder="Ex.: João da Silva">
-                    <p class="erro" id="erro-nome"></p>
-                </div>
-            </form>
-
-            <div class="campo">
-                <p id="experiencia"> Selecione o tempó de experiência.</p>
-                <label for="experiencia"> Até 6 meses. </label>
-                <input type="radio" id="experiencia" name="tempo" value=" ate6meses"/>
-                <label for="experiencia"> 6 meses à 1 ano. </label>
-                <input type="radio" id="experiencia" name="tempo" value=" 6meses-1ano"/>
-                <label for="experiencia"> 1 à 2 anos. </label>
-                <input type="radio" id="experiencia" name="tempo" value=" 1-2anos"/>
-                <label for="experiencia"> Acima de 2 anos. </label>
-                <input type="radio" id="experiencia" name="tempo" value=" acima2anos"/>
-                <p class="erro" id="erro-habilidades"></p>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="intoTECH - Plataforma de compatibilidade de vagas e evolução de carreira para desenvolvedores Front-End Júnior.">
+        <title>intoTECH | Simulador de Compatibilidade Front-End Júnior</title>
+        <link rel="stylesheet" href="./assets/styles/style.css">
+        <script type="module" src="./assets/scripts/main.js" defer></script>
+    </head>
+    <body>
+        <header class="cabecalho">
+            <div class="container cabecalho-conteudo">
+                <a href="#" class="logo-img">
+                    <img src="./assets/images/logo.png" alt="" class="logo-img">
+                </a>
             </div>
-            <button type="submit"> Encontrar a minha vaga ideal. </button>
-        </form>
-    </div>
-    <fieldset>
-        <h3>Resultado</h3>
-        <div id="perfil-resumo"></div>
-        <p id="melhor-vaga" class="destaque"></p>
-        <div id="lista-vagas" class="lista-vagas"></div>
-        <p id="recomendacao" class="destaque"></p>
-        <p id="contador"></p>
-    </fieldset>    
-    </main>
-    
-    <footer class="rodape">
-    <p>&copy; 2026 intoTECH by RS</p>
-    </footer>
-</body>
+        </header>
+        <main class="container">
+
+            <div class="hero">
+            <h1> intoTECH |Headhunters por vocação </h1>
+            <p> A intoTECH atua junto com candidato e empresa, facilitando a entrada de desenvolvedores juniors no Mercado de Trabalho.</p>
+            <p> Acesse e obtenha uma dica personalizada para evoluir na sua carreira.</p>
+            <p id="status"></p>
+            </div>
+
+            <div class="bloco">
+                <h2> Perfil do Candidato</h2>
+                <p> Preencha o formulário para receber a avaliação de compatibilidade de vagas e dica para evoluir na carreira.</p>
+                <p id="status"></p>
+            
+                <form id="= formulario-perfil">
+                    <div class="campo">
+                        <label for="nome">Nome</label>
+                        <input type="text" id="nome" placeholder="Ex.: João da Silva">
+                        <p class="erro" id="erro-nome"></p>
+                    </div>
+                    <div class="campo">
+                        <h3 id="experiencia"> Selecione o tempo de experiência.</h3>
+                        <label for="experiencia"> Até 6 meses. </label>
+                        <input type="radio" id="experiencia" name="tempo" value=" ate6meses"/>
+                        <label for="experiencia"> 6 meses à 1 ano. </label>
+                        <input type="radio" id="experiencia" name="tempo" value=" 6meses-1ano"/>
+                        <label for="experiencia"> 1 à 2 anos. </label>
+                        <input type="radio" id="experiencia" name="tempo" value=" 1-2anos"/>
+                        <label for="experiencia"> Acima de 2 anos. </label>
+                        <input type="radio" id="experiencia" name="tempo" value=" acima2anos"/>
+                        <p class="erro" id="erro-habilidades"></p>
+                    </div>
+                    <button type="submit"> Encontrar a minha vaga ideal. </button>
+                </form>
+            </div>
+
+            <fieldset class="bloco">
+                <h2>Resultado</h2>
+                <div id="perfil-resumo"></div>
+                <p id="melhor-vaga" class="destaque"></p>
+                <div id="lista-vagas" class="lista-vagas"></div>
+                <p id="recomendacao" class="destaque"></p>
+                <p id="contador"></p>
+            </fieldset> 
+        </main>
+        
+        <footer class="rodape">
+            <p>&copy; 2026 intoTECH by RS</p>
+        </footer>
+    </body>
 </html>
 
 
