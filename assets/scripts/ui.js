@@ -1,16 +1,20 @@
+
 import { classificarCompatibilidade } from "./motor.js";
+
+// Captura e validação do formulário =====
 export function mostrarTexto(id, texto) {
     document.getElementById(id).textContent = texto;
 }
-
 export function montarCheckboxes(vagas) {
     const caixa = document.getElementById("lista-habilidades");
     caixa.innerHTML = "";
+
     const habilidades = [];
     vagas.forEach(vaga => {
         vaga.requisitos.forEach(req => {
             if (habilidades.find(h => h === req) === undefined) {
-                habilidades.push(req);}
+                habilidades.push(req);
+            }
         });
     });
 
@@ -19,14 +23,22 @@ export function montarCheckboxes(vagas) {
         item.classList.add("item-habilidade");
         item.innerHTML = `
             <input type="checkbox" id="hab-${indice}" value="${hab}">
-            <label for="hab-${indice}">${hab}</label>`;
+            <label for="hab-${indice}">${hab}</label>
+        `;
         caixa.appendChild(item);
     });
 }
 
 export function lerFormulario() {
     const nome = document.getElementById("nome").value.trim();
-    const experiencia = document.getElementById("experiencia").value;
+    let experiencia = ""; // Experiência: percorre os botões de rádio e guarda o texto do que estiver marcado
+    const opcoes = document.querySelectorAll(".opcao-experiencia");
+    opcoes.forEach(opcao => {
+        if (opcao.checked) {
+            experiencia = opcao.value;
+        }
+    });
+
     const habilidades = [];
     const caixas = document.querySelectorAll("#lista-habilidades input");
     caixas.forEach(caixa => {
@@ -43,14 +55,18 @@ export function lerFormulario() {
     };
 }
 
+// Devolve true se o perfil está válido; senão mostra as mensagens de erro ao lado dos campos.
 export function validarFormulario(perfil) {
     let valido = true;
-    return valido;
+    mostrarTexto("erro-nome", "");
+    mostrarTexto("erro-experiencia", "");
+    mostrarTexto("erro-habilidades", "");
+
     if (perfil.nome === "") {
         mostrarTexto("erro-nome", "Informe o seu nome.");
         valido = false;
     }
-    if (perfil.experiencia === "" || Number(perfil.experiencia) < 0) {
+    if (perfil.experiencia === "") {
         mostrarTexto("erro-experiencia", "Selecione o tempo de experiência.");
         valido = false;
     }
@@ -59,13 +75,19 @@ export function validarFormulario(perfil) {
         valido = false;
     }
 
-    
+    return valido;
 }
 
-// Devolve o perfil salvo ao formulário.
+// Consistência de perfil
 export function preencherFormulario(perfil) {
     document.getElementById("nome").value = perfil.nome;
-    document.getElementById("experiencia").value = perfil.experiencia;
+
+    const opcoes = document.querySelectorAll(".opcao-experiencia");
+    opcoes.forEach(opcao => {
+        if (opcao.value === perfil.experiencia) {
+            opcao.checked = true;
+        }
+    });
 
     const caixas = document.querySelectorAll("#lista-habilidades input");
     caixas.forEach(caixa => {
@@ -74,8 +96,7 @@ export function preencherFormulario(perfil) {
         }
     });
 }
-
-// cards das vagas e destaque da melhor 
+//Vagas
 function listaEmTexto(lista) {
     let texto = "";
     lista.forEach(item => {
@@ -96,18 +117,31 @@ function adicionarLinha(caixa, rotulo, valor) {
     caixa.appendChild(linha);
 }
 
-export function desenharPerfil(perfil) {
+export function desenharPerfil(perfil){
     const caixa = document.getElementById("perfil-resumo");
-    caixa.innerHTML = "";
 
-    const titulo = document.createElement("h3");
-    titulo.textContent = "Perfil do candidato";
-    caixa.appendChild(titulo);
+    let textoExperiencia = perfil.experiencia;
+    if (perfil.experiencia === "ate6meses") {
+        textoExperiencia = "Até 6 meses";
+    } else if (perfil.experiencia === "6meses") {
+        textoExperiencia = "De 6 meses a 1 ano";
+    } else if (perfil.experiencia === "2anos") {
+        textoExperiencia = "De 1 a 2 anos";
+    } else if (perfil.experiencia === "3mais") {
+        textoExperiencia = "Acima de 2 anos";
+    }
 
-    adicionarLinha(caixa, "Nome", perfil.nome);
-    adicionarLinha(caixa, "Área de interesse", perfil.areaInteresse);
-    adicionarLinha(caixa, "Experiência", perfil.experiencia + " meses");
-    adicionarLinha(caixa, "Habilidades", listaEmTexto(perfil.habilidades));
+    const textoHabilidades = perfil.habilidades.length > 0 
+        ? perfil.habilidades.join(", ") 
+        : "Nenhuma";
+        caixa.innerHTML = `
+        <h3>Perfil do candidato</h3>
+        <p><strong>Nome:</strong> ${perfil.nome}</p>
+        <p><strong>Área de interesse:</strong> ${perfil.areaInteresse}</p>
+        <p><strong>Experiência:</strong> ${textoExperiencia}</p>
+        <p><strong>Habilidades:</strong> ${textoHabilidades}</p>
+    `;
+}
 }
 
 export function desenharCards(resultados, melhor) {
