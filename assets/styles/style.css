@@ -1,89 +1,261 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="intoTECH - Plataforma de compatibilidade de vagas e evolução de carreira para desenvolvedores Front-End Júnior.">
-    <title>intoTECH | Simulador de Compatibilidade Front-End Júnior</title>
-    <link rel="stylesheet" href="./assets/styles/style.css">
-    <script type="module" src="./assets/scripts/main.js"></script>
-</head>
-<body>
-    <header class="cabecalho">
-        <div class="container cabecalho-conteudo">
-            <a href="#">
-                <img src="./assets/imagens/logo.png" alt="Logo intoTECH - página inicial" class="logo-img">
-            </a>
-        </div>
-    </header>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    <main class="container">
-        <section class="hero">
-            <h1>intoTECH</h1>
-            <h2>Headhunters por vocação</h2>
-            <p>A intoTECH atua junto com candidato e empresa, facilitando a entrada de desenvolvedores juniors no Mercado de Trabalho.</p>
-            <p>Acesse e obtenha uma dica personalizada para evoluir na sua carreira.</p>
-        </section>
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fb;
+    color: #1e2a36;
+    line-height: 1.5;
+}
 
-        <section class="bloco">
-            <h2>Perfil do Candidato</h2>
-            <p>Preencha o formulário para receber a avaliação de compatibilidade de vagas e dica para evoluir na carreira.</p>
-            <p id="status"></p>
+a:focus-visible,
+input:focus-visible,
+button:focus-visible {
+    outline: 3px solid #1e2a36;
+    outline-offset: 2px;
+}
 
-            <form id="formulario-perfil">
-                <div class="campo">
-                    <label for="nome">Nome</label>
-                    <input type="text" id="nome" placeholder="Ex.: João da Silva">
-                    <p class="erro" id="erro-nome"></p>
-                </div>
+.container {
+    width: min(100% - 2rem, 70rem);
+    margin: 0 auto;
+}
 
-                <fieldset class="campo">
-                    <legend>Selecione o tempo de experiência</legend>
-                    <div class="lista-habilidades">
-                        <div class="item-habilidade">
-                            <input type="radio" id="exp-1" name="tempo" class="opcao-experiencia" value="ate6meses">
-                            <label for="exp-1">Até 6 meses</label>
-                        </div>
-                        <div class="item-habilidade">
-                            <input type="radio" id="exp-2" name="tempo" class="opcao-experiencia" value="6meses">
-                            <label for="exp-2">De 6 meses a 1 ano</label>
-                        </div>
-                        <div class="item-habilidade">
-                            <input type="radio" id="exp-3" name="tempo" class="opcao-experiencia" value="2anos">
-                            <label for="exp-3">De 1 a 2 anos</label>
-                        </div>
-                        <div class="item-habilidade">
-                            <input type="radio" id="exp-4" name="tempo" class="opcao-experiencia" value="3mais">
-                            <label for="exp-4">Acima de 2 anos</label>
-                        </div>
-                    </div>
-                    <p class="erro" id="erro-experiencia"></p>
-                </fieldset>
+.cabecalho {
+    background: #ffffff;
+    padding: 1rem;
+    border-bottom: 1px solid #d9dfeb;
+}
 
-                <fieldset class="campo">
-                    <legend>Selecione as habilidades que você domina</legend>
-                    <div id="lista-habilidades" class="lista-habilidades"></div>
-                    <p class="erro" id="erro-habilidades"></p>
-                </fieldset>
+.cabecalho-conteudo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 
-                <img src="./assets/imagens/job.jpg" alt="" id="imagens">
+.logo-img {
+    display: block;
+    width: clamp(10rem, 40vw, 15rem);
+    max-width: 100%;
+    height: auto;
+}
 
-                <button type="submit">Encontrar a minha vaga ideal</button>
-            </form>
-        </section>
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2rem 0;
+    gap: 0.75rem;
+}
 
-        <section class="bloco">
-            <h2>Resultado</h2>
-            <div id="perfil-resumo"></div>
-            <p id="melhor-vaga" class="destaque"></p>
-            <div id="lista-vagas" class="lista-vagas"></div>
-            <p id="recomendacao" class="destaque"></p>
-            <p id="contador"></p>
-        </section>
-    </main>
+.hero h1 {
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    color: #1e2a36;
+}
 
-    <footer class="rodape">
-        <p>&copy; 2026 intoTECH by RS</p>
-    </footer>
-</body>
-</html>
+.hero h2 {
+    font-size: 1.25rem;
+    color: #4a5568;
+}
+
+.bloco {
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid #d9dfeb;
+    margin-bottom: 2rem;
+}
+
+.bloco h2 {
+    margin-bottom: 0.5rem;
+}
+
+.campo {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    border: none;
+}
+
+.campo label,
+.campo legend {
+    font-weight: bold;
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.lista-habilidades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.item-habilidade {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #f8fafc;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    flex: 1 1 160px;
+}
+
+.item-habilidade input {
+    cursor: pointer;
+}
+
+.item-habilidade label {
+    cursor: pointer;
+    width: 100%;
+    font-weight: normal;
+    margin-bottom: 0;
+}
+
+.erro {
+    color: #c53030;
+    font-size: 0.875rem;
+    font-weight: bold;
+    min-height: 1.25rem;
+}
+
+#status {
+    font-weight: bold;
+    color: #2b6cb0;
+    margin-top: 0.5rem;
+}
+
+#imagens {
+    display: block;
+    width: 100%;
+    max-width: 32rem;
+    height: auto;
+    object-fit: cover;
+    border-radius: 6px;
+    margin: 1.5rem auto;
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 1rem;
+    background: #1e2a36;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button[type="submit"]:hover {
+    background: #2d3748;
+}
+
+#perfil-resumo {
+    background: #edf2f7;
+    padding: 1rem;
+    border-radius: 6px;
+    margin: 1rem 0;
+}
+
+#perfil-resumo h3 {
+    margin-bottom: 0.5rem;
+}
+
+.destaque {
+    background: #ebf8ff;
+    border-left: 4px solid #3182ce;
+    padding: 0.75rem 1rem;
+    margin: 1rem 0;
+    font-weight: bold;
+}
+
+.lista-vagas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin: 1.5rem 0;
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid #cbd5e0;
+    border-top: 6px solid #cbd5e0;
+    border-radius: 8px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1 1 100%;
+}
+
+.card.alta {
+    border-top-color: #2f855a;
+}
+
+.card.media {
+    border-top-color: #d69e2e;
+}
+
+.card.baixa {
+    border-top-color: #c53030;
+}
+
+.card.melhor {
+    background: #f0fff4;
+    border-color: #2f855a;
+}
+
+.selo {
+    background: #2f855a;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    align-self: flex-start;
+}
+
+.percentual {
+    font-size: 1.75rem;
+    font-weight: bold;
+}
+
+.classificacao {
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+#contador {
+    font-size: 0.875rem;
+    color: #718096;
+    text-align: right;
+}
+
+.rodape {
+    text-align: center;
+    padding: 1.5rem;
+    color: #718096;
+    font-size: 0.875rem;
+}
+
+@media (min-width: 768px) {
+    .card { flex: 1 1 45%; }
+}
+
+@media (min-width: 1024px) {
+    .card { flex: 1 1 30%; }
+}
