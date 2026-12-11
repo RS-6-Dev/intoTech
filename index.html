@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="intoTECH - Plataforma de compatibilidade de vagas e evolução de carreira para desenvolvedores Front-End Júnior.">
+    <title>intoTECH | Simulador de Compatibilidade Front-End Júnior</title>
+    <link rel="stylesheet" href="./assets/styles/style.css">
+    <script type="module" src="./assets/scripts/main.js"></script>
+</head>
+<body>
+    <header class="cabecalho">
+        <div class="container cabecalho-conteudo">
+            <a href="#">
+                <img src="./assets/imagens/logo.png" alt="Logo intoTECH - página inicial" class="logo-img">
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>intoTECH</h1>
+            <h2>Headhunters por vocação</h2>
+            <p>A intoTECH atua junto com candidato e empresa, facilitando a entrada de desenvolvedores juniors no Mercado de Trabalho.</p>
+            <p>Acesse e obtenha uma dica personalizada para evoluir na sua carreira.</p>
+        </section>
+
+        <section class="bloco">
+            <h2>Perfil do Candidato</h2>
+            <p>Preencha o formulário para receber a avaliação de compatibilidade de vagas e dica para evoluir na carreira.</p>
+            <p id="status"></p>
+
+            <form id="formulario-perfil">
+                <div class="campo">
+                    <label for="nome">Nome</label>
+                    <input type="text" id="nome" placeholder="Ex.: João da Silva">
+                    <p class="erro" id="erro-nome"></p>
+                </div>
+
+                <fieldset class="campo">
+                    <legend>Selecione o tempo de experiência</legend>
+                    <div class="lista-habilidades">
+                        <div class="item-habilidade">
+                            <input type="radio" id="exp-1" name="tempo" class="opcao-experiencia" value="ate6meses">
+                            <label for="exp-1">Até 6 meses</label>
+                        </div>
+                        <div class="item-habilidade">
+                            <input type="radio" id="exp-2" name="tempo" class="opcao-experiencia" value="6meses">
+                            <label for="exp-2">De 6 meses a 1 ano</label>
+                        </div>
+                        <div class="item-habilidade">
+                            <input type="radio" id="exp-3" name="tempo" class="opcao-experiencia" value="2anos">
+                            <label for="exp-3">De 1 a 2 anos</label>
+                        </div>
+                        <div class="item-habilidade">
+                            <input type="radio" id="exp-4" name="tempo" class="opcao-experiencia" value="3mais">
+                            <label for="exp-4">Acima de 2 anos</label>
+                        </div>
+                    </div>
+                    <p class="erro" id="erro-experiencia"></p>
+                </fieldset>
+
+                <fieldset class="campo">
+                    <legend>Selecione as habilidades que você domina</legend>
+                    <div id="lista-habilidades" class="lista-habilidades"></div>
+                    <p class="erro" id="erro-habilidades"></p>
+                </fieldset>
+
+                <img src="./assets/imagens/job.avif" alt="" id="imagens">
+
+                <button type="submit">Encontrar a minha vaga ideal</button>
+            </form>
+        </section>
+
+        <section class="bloco">
+            <h2>Resultado</h2>
+            <div id="perfil-resumo"></div>
+            <p id="melhor-vaga" class="destaque"></p>
+            <div id="lista-vagas" class="lista-vagas"></div>
+            <p id="recomendacao" class="destaque"></p>
+            <p id="contador"></p>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <p>&copy; 2026 intoTECH by RS</p>
+    </footer>
+</body>
+</html>
